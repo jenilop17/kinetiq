@@ -39,9 +39,20 @@ export function unlockScroll() {
 export function scrollToSection(id: string) {
   const target = document.getElementById(id);
   if (!target) return;
+  // Measure the target's layout position (offsetTop chain) rather than getBoundingClientRect():
+  // reveal animations translate elements before they enter the viewport, which would skew a
+  // rect-based target and leave the section sitting a few pixels off once it animates in.
+  const margin = parseFloat(window.getComputedStyle(target).scrollMarginTop || '0') || 0;
+  let y = 0;
+  let node: HTMLElement | null = target;
+  while (node) {
+    y += node.offsetTop;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  const top = Math.max(0, y - margin);
   if (lenisInstance) {
     lenisInstance.start();
-    lenisInstance.scrollTo(target, { offset: 0, duration: 1.15 });
+    lenisInstance.scrollTo(top, { duration: 1.15 });
     return;
   }
   target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
@@ -53,6 +64,14 @@ export function scrollToTop() {
     return;
   }
   window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+}
+
+/** Instantly jump to the top — used on route changes so new pages start at the top. */
+export function jumpToTop() {
+  if (lenisInstance) {
+    lenisInstance.scrollTo(0, { immediate: true, force: true });
+  }
+  window.scrollTo(0, 0);
 }
 
 /** Add the `is-inview` class the first time an element enters the viewport. */

@@ -1,19 +1,25 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { navLinks } from '../data/content';
 import { site } from '../config';
-import { scrollToSection, scrollToTop } from '../lib/scroll';
+import { scrollToTop } from '../lib/scroll';
 import { useScrollLock } from '../hooks/useScrollLock';
+import { useLead } from '../lead/LeadProvider';
 import { ArrowUpRight, CloseIcon, MenuIcon, Sparkle, StarMark } from './ui/Icons';
 
-type NavbarProps = {
-  onBook: () => void;
-};
-
-export function Navbar({ onBook }: NavbarProps) {
+export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+  const { openLead } = useLead();
+  const isHome = location.pathname === '/';
   useScrollLock(menuOpen);
+
+  // Close the mobile menu whenever the route changes.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     let raf = 0;
@@ -39,7 +45,7 @@ export function Navbar({ onBook }: NavbarProps) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -57,28 +63,21 @@ export function Navbar({ onBook }: NavbarProps) {
     };
   }, [menuOpen]);
 
-  const handleNav = useCallback(
-    (e: MouseEvent<HTMLAnchorElement>, href: string) => {
-      e.preventDefault();
-      const id = href.replace('#', '');
+  const handleLogo = useCallback(
+    (e: MouseEvent<HTMLAnchorElement>) => {
       const wasOpen = menuOpen;
       setMenuOpen(false);
-      if (wasOpen) {
-        window.setTimeout(() => scrollToSection(id), 90);
-      } else {
-        scrollToSection(id);
+      if (isHome) {
+        e.preventDefault();
+        window.setTimeout(scrollToTop, wasOpen ? 90 : 0);
       }
     },
-    [menuOpen],
+    [isHome, menuOpen],
   );
 
   const handleBook = () => {
     setMenuOpen(false);
-    if (menuOpen) {
-      window.setTimeout(onBook, 90);
-    } else {
-      onBook();
-    }
+    window.setTimeout(() => openLead({ source: 'nav' }), menuOpen ? 90 : 0);
   };
 
   return (
@@ -86,35 +85,37 @@ export function Navbar({ onBook }: NavbarProps) {
       <div className="nav-progress" ref={progressRef} aria-hidden="true" />
 
       <div className="nav-inner">
-        <a
-          className="logo"
-          href="#top"
-          aria-label="KINETIQ — back to top"
-          onClick={(e) => {
-            e.preventDefault();
-            const wasOpen = menuOpen;
-            setMenuOpen(false);
-            window.setTimeout(scrollToTop, wasOpen ? 90 : 0);
-          }}
-        >
+        <Link className="logo" to="/" aria-label={`${site.name} — home`} onClick={handleLogo}>
           <StarMark className="logo-mark" />
           <span className="logo-word">{site.name}</span>
           <span className="logo-reg">®</span>
-        </a>
+        </Link>
 
         <nav className="nav-links" aria-label="Primary">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} onClick={(e) => handleNav(e, link.href)}>
+            <NavLink key={link.href} to={link.href} end={link.href === '/'}>
               <span>{link.label}</span>
-            </a>
+            </NavLink>
           ))}
         </nav>
 
         <div className="nav-actions">
-          <button type="button" className="btn btn-primary btn-sm nav-cta" onClick={handleBook}>
-            <span>Book a call</span>
-            <ArrowUpRight />
-          </button>
+          {site.bookingUrl ? (
+            <a
+              className="btn btn-primary btn-sm nav-cta"
+              href={site.bookingUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <span>Book a call</span>
+              <ArrowUpRight />
+            </a>
+          ) : (
+            <button type="button" className="btn btn-primary btn-sm nav-cta" onClick={handleBook}>
+              <span>Book a call</span>
+              <ArrowUpRight />
+            </button>
+          )}
           <button
             type="button"
             className="menu-toggle"
@@ -132,23 +133,30 @@ export function Navbar({ onBook }: NavbarProps) {
         <div className="mobile-menu" id="mobile-menu">
           <nav className="mobile-menu-links" aria-label="Mobile">
             {navLinks.map((link, i) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => handleNav(e, link.href)}
-                style={{ '--i': i } as CSSProperties}
-              >
+              <NavLink key={link.href} to={link.href} onClick={() => setMenuOpen(false)} style={{ '--i': i } as CSSProperties}>
                 <span className="mobile-menu-num">0{i + 1}</span>
                 <span className="mobile-menu-label">{link.label}</span>
                 <ArrowUpRight />
-              </a>
+              </NavLink>
             ))}
           </nav>
 
           <div className="mobile-menu-foot">
-            <button type="button" className="btn btn-primary btn-lg" onClick={handleBook}>
-              Book a growth call <Sparkle />
-            </button>
+            {site.bookingUrl ? (
+              <a
+                className="btn btn-primary btn-lg"
+                href={site.bookingUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                onClick={() => setMenuOpen(false)}
+              >
+                Book a growth call <Sparkle />
+              </a>
+            ) : (
+              <button type="button" className="btn btn-primary btn-lg" onClick={handleBook}>
+                Book a growth call <Sparkle />
+              </button>
+            )}
             <div className="mobile-menu-meta">
               <a href={`mailto:${site.email}`}>{site.email}</a>
               <span>{site.availability}</span>

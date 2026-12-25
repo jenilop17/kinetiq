@@ -1,26 +1,27 @@
-import { useCallback, useEffect, useState } from 'react';
-import type { LeadContext } from './config';
+import { useEffect, useState } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { useLenis } from './hooks/useLenis';
 import { Preloader } from './components/Preloader';
 import { SceneCanvas } from './components/SceneCanvas';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { LogoMarquee } from './components/LogoMarquee';
-import { EngineSection } from './components/EngineSection';
-import { WorkSection } from './components/WorkSection';
-import { StatsBand } from './components/StatsBand';
-import { ServicesSection } from './components/ServicesSection';
-import { Testimonials } from './components/Testimonials';
-import { PricingSection } from './components/PricingSection';
-import { FaqSection } from './components/FaqSection';
-import { CtaSection } from './components/CtaSection';
 import { Footer } from './components/Footer';
-import { LeadModal } from './components/LeadModal';
+import { HomePage } from './pages/HomePage';
+import { WorkPage } from './pages/WorkPage';
+import { CaseStudyPage } from './pages/CaseStudyPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { AboutPage } from './pages/AboutPage';
+import { PricingPage } from './pages/PricingPage';
+import { InsightsPage } from './pages/InsightsPage';
+import { ArticlePage } from './pages/ArticlePage';
+import { ContactPage } from './pages/ContactPage';
+import { LegalPage } from './pages/LegalPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 const INTRO_KEY = 'kinetiq:intro-seen';
 
-function shouldPlayIntro() {
+function shouldPlayIntro(isHome: boolean) {
   try {
+    if (!isHome) return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     if (window.location.hash) return false;
     if (window.sessionStorage.getItem(INTRO_KEY)) return false;
@@ -31,7 +32,7 @@ function shouldPlayIntro() {
 }
 
 /** Only keeps the WebGL canvas rendering while a 3D-backed section is on screen. */
-function useSceneActive() {
+function useSceneActive(pathname: string) {
   const [active, setActive] = useState(true);
 
   useEffect(() => {
@@ -39,40 +40,38 @@ function useSceneActive() {
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
+      const els = document.querySelectorAll<HTMLElement>('#hero, #engine, #contact, [data-scene]');
       let visible = false;
-      for (const id of ['hero', 'engine', 'contact']) {
-        const el = document.getElementById(id);
-        if (!el) continue;
+      els.forEach((el) => {
+        if (visible) return;
         const rect = el.getBoundingClientRect();
-        if (rect.bottom > 0 && rect.top < vh) {
-          visible = true;
-          break;
-        }
-      }
+        if (rect.bottom > 0 && rect.top < vh) visible = true;
+      });
       setActive((prev) => (prev === visible ? prev : visible));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    update();
+    // Re-evaluate after the route's DOM has committed.
+    const first = requestAnimationFrame(update);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
+      cancelAnimationFrame(first);
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   return active;
 }
 
 export default function App() {
-  const [showPreloader, setShowPreloader] = useState<boolean>(shouldPlayIntro);
-  const [introDone, setIntroDone] = useState<boolean>(() => !shouldPlayIntro());
-  const [leadOpen, setLeadOpen] = useState(false);
-  const [leadContext, setLeadContext] = useState<LeadContext | null>(null);
-  const sceneActive = useSceneActive();
+  const location = useLocation();
+  const [showPreloader, setShowPreloader] = useState<boolean>(() => shouldPlayIntro(location.pathname === '/'));
+  const [introDone, setIntroDone] = useState<boolean>(() => !shouldPlayIntro(location.pathname === '/'));
+  const sceneActive = useSceneActive(location.pathname);
 
   useLenis();
 
@@ -93,18 +92,6 @@ export default function App() {
     };
   }, [showPreloader]);
 
-  const openLead = useCallback((context?: LeadContext) => {
-    setLeadContext(context ?? { source: 'website' });
-    setLeadOpen(true);
-  }, []);
-
-  const closeLead = useCallback(() => setLeadOpen(false), []);
-
-  const bookHero = useCallback(() => openLead({ source: 'hero' }), [openLead]);
-  const bookNav = useCallback(() => openLead({ source: 'nav' }), [openLead]);
-  const bookEngine = useCallback(() => openLead({ source: 'engine' }), [openLead]);
-  const bookCta = useCallback(() => openLead({ source: 'cta' }), [openLead]);
-
   return (
     <>
       <a className="skip-link" href="#main">
@@ -115,24 +102,26 @@ export default function App() {
 
       <SceneCanvas active={sceneActive} />
 
-      <Navbar onBook={bookNav} />
+      <Navbar />
 
       <main id="main" tabIndex={-1}>
-        <Hero ready={introDone} onBook={bookHero} />
-        <LogoMarquee />
-        <EngineSection onBook={bookEngine} />
-        <WorkSection onBook={openLead} />
-        <StatsBand />
-        <ServicesSection onBook={openLead} />
-        <Testimonials />
-        <PricingSection onBook={openLead} />
-        <FaqSection onBook={openLead} />
-        <CtaSection onBook={bookCta} />
+        <Routes>
+          <Route path="/" element={<HomePage ready={introDone} />} />
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/work/:id" element={<CaseStudyPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/insights" element={<InsightsPage />} />
+          <Route path="/insights/:slug" element={<ArticlePage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+          <Route path="/terms" element={<LegalPage kind="terms" />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
 
       <Footer />
-
-      {leadOpen && <LeadModal context={leadContext} onClose={closeLead} />}
 
       <div className="grain" aria-hidden="true" />
     </>

@@ -1,0 +1,182 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "KINETIQ — We make brands impossible to ignore.",
+      "description": "KINETIQ is the creative growth studio for ambitious consumer brands. Strategy, creative and performance media engineered to turn attention into revenue.",
+      "type": "website",
+      "priority": "1.0",
+      "changefreq": "weekly",
+      "lastmod": "2026-12-25"
+    },
+    {
+      "path": "/work",
+      "title": "Work — Case studies that moved real revenue | KINETIQ",
+      "description": "Selected work from KINETIQ: brand, creative, web and performance campaigns for ambitious consumer brands. See the challenge, the approach and the numbers.",
+      "type": "website",
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "lastmod": "2026-12-25"
+    },
+    {
+      "path": "/work/aurelia",
+      "title": "AURELIA: The Glow Edit — +312% revenue growth | KINETIQ",
+      "description": "How KINETIQ repositioned AURELIA from clean skincare to engineered glow, built a cinematic content engine and grew revenue +312% in six months at 4.8× blended ROAS.",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "lastmod": "2026-12-25",
+      "article": { "published": "2026-12-01", "section": "Case study" }
+    },
+    {
+      "path": "/work/ritual",
+      "title": "RITUAL: Pop Culture — 27M organic views in 8 weeks | KINETIQ",
+      "description": "How KINETIQ turned three RITUAL sparkling drink flavour drops into cultural moments — 27M organic views, 6.4× blended ROAS and a sell-out in 48 hours.",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "lastmod": "2026-12-25",
+      "article": { "published": "2026-12-01", "section": "Case study" }
+    },
+    {
+      "path": "/work/tilt",
+      "title": "TILT: Run the Night — +214% DTC revenue | KINETIQ",
+      "description": "How KINETIQ repositioned TILT around the after-hours running community with Run the Night — +214% DTC revenue, 3.9× blended MER and 61% new customers.",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "lastmod": "2026-12-25",
+      "article": { "published": "2026-12-01", "section": "Case study" }
+    },
+    {
+      "path": "/work/halo",
+      "title": "HALO: Home, Reimagined — −42% cost per acquisition | KINETIQ",
+      "description": "How KINETIQ repositioned HALO as a design object first, rebuilt its landing page system and cut cost per acquisition by 42% at 5.2× return on ad spend.",
+      "type": "article",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "lastmod": "2026-12-25",
+      "article": { "published": "2026-12-01", "section": "Case study" }
+    },
+    {
+      "path": "/services",
+      "title": "Services — Strategy, creative and performance under one roof | KINETIQ",
+      "description": "Brand strategy, creative and content, performance media, web experiences and lifecycle marketing — five capabilities, one senior team, engineered to turn attention into revenue.",
+      "type": "website",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "lastmod": "2026-12-25"
+    },
+    {
+      "path": "/about",
+      "title": "About — The senior team behind the noise | KINETIQ",
+      "description": "KINETIQ is a deliberately small, deliberately senior creative growth studio for ambitious consumer brands. Meet the team, the values and the way we work.",
+      "type": "website",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "lastmod": "2026-12-25"
+    },
+    {
+      "path": "/pricing",
+      "title": "Pricing — Clear scopes for ambitious brands | KINETIQ",
+      "description": "Transparent engagements for every stage: Launch Sprint from $6k, Growth Engine from $12k/month and Brand Partner for market leaders. Free growth audit included.",
+      "type": "website",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "lastmod": "2026-12-25"
+    },
+    {
+      "path": "/insights",
+      "title": "Insights — Growth notes from the KINETIQ studio",
+      "description": "Practical playbooks on creative testing, brand building, landing pages, creators and performance media from the KINETIQ team.",
+      "type": "website",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "lastmod": "2026-12-25"
+    },
+    {
+      "path": "/insights/creative-testing-engine",
+      "title": "The 7-day creative testing engine behind our best ads | KINETIQ",
+      "description": "Most brands don’t have a creative problem — they have a testing problem. The exact weekly system we use to find ad winners faster and kill losers sooner.",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "lastmod": "2026-11-18",
+      "article": { "published": "2026-11-18", "section": "Performance", "author": "Sofia Lindqvist" }
+    },
+    {
+      "path": "/insights/attention-is-not-the-goal",
+      "title": "Attention is not the goal. Here’s what to do with it. | KINETIQ",
+      "description": "Going viral is easy to measure and hard to bank. How the best brands turn borrowed attention into owned desire — and then into revenue.",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "lastmod": "2026-10-29",
+      "article": { "published": "2026-10-29", "section": "Strategy", "author": "Jordan Vale" }
+    },
+    {
+      "path": "/insights/landing-page-anatomy",
+      "title": "Anatomy of a landing page that converts at 8% | KINETIQ",
+      "description": "Your ads earn the click. Your landing page earns the order. The nine components we almost never launch without — and how to test them.",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "lastmod": "2026-10-02",
+      "article": { "published": "2026-10-02", "section": "CRO & Web", "author": "Theo Marchetti" }
+    },
+    {
+      "path": "/insights/how-to-build-desire",
+      "title": "Desire before demand: how to build a brand people want | KINETIQ",
+      "description": "Performance marketing harvests demand. Brands build it. The playbook for turning a good product into a brand people choose before the feed tells them to.",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "lastmod": "2026-09-10",
+      "article": { "published": "2026-09-10", "section": "Brand", "author": "Mika Okafor" }
+    },
+    {
+      "path": "/insights/creators-are-your-media-plan",
+      "title": "Creators are your media plan: the new economics of influence | KINETIQ",
+      "description": "The smartest brands aren’t buying reach — they’re building it with creators who already own their audience’s trust. Partnerships that actually compound.",
+      "type": "article",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "lastmod": "2026-08-21",
+      "article": { "published": "2026-08-21", "section": "Social & Creators", "author": "Amara Boateng" }
+    },
+    {
+      "path": "/contact",
+      "title": "Contact — Book your free growth call | KINETIQ",
+      "description": "Tell us where you want to go. Get a free funnel teardown, a 90-day growth plan you can keep and a reply within one business day.",
+      "type": "website",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "lastmod": "2026-12-25"
+    },
+    {
+      "path": "/privacy",
+      "title": "Privacy Policy | KINETIQ",
+      "description": "How KINETIQ collects, uses and protects your personal information.",
+      "type": "website",
+      "priority": "0.2",
+      "changefreq": "yearly",
+      "lastmod": "2026-12-25"
+    },
+    {
+      "path": "/terms",
+      "title": "Terms of Use | KINETIQ",
+      "description": "The terms that apply when you use the KINETIQ website.",
+      "type": "website",
+      "priority": "0.2",
+      "changefreq": "yearly",
+      "lastmod": "2026-12-25"
+    },
+    {
+      "path": "/404",
+      "title": "Page not found | KINETIQ",
+      "description": "The page you’re looking for has moved or never existed. Explore our work, services and insights instead.",
+      "type": "website",
+      "noindex": true
+    }
+  ]
+}

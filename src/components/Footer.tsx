@@ -1,33 +1,41 @@
 import type { MouseEvent } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { site } from '../config';
-import { navLinks, services } from '../data/content';
-import { scrollToSection, scrollToTop } from '../lib/scroll';
+import { services } from '../data/content';
+import { scrollToTop } from '../lib/scroll';
 import { ArrowUp, ArrowUpRight, StarMark } from './ui/Icons';
 
-const scrollLinks = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
-  e.preventDefault();
-  scrollToSection(href.replace('#', ''));
-};
+const exploreLinks = [
+  { label: 'Work', to: '/work' },
+  { label: 'Services', to: '/services' },
+  { label: 'Growth Engine', to: '/#engine' },
+  { label: 'About', to: '/about' },
+  { label: 'Insights', to: '/insights' },
+  { label: 'Pricing', to: '/pricing' },
+  { label: 'Contact', to: '/contact' },
+];
 
 export function Footer() {
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+
+  const handleLogo = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (isHome) {
+      e.preventDefault();
+      scrollToTop();
+    }
+  };
+
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <a
-              className="logo logo--footer"
-              href="#top"
-              aria-label="KINETIQ — back to top"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTop();
-              }}
-            >
+            <Link className="logo logo--footer" to="/" aria-label={`${site.name} — home`} onClick={handleLogo}>
               <StarMark className="logo-mark" />
               <span className="logo-word">{site.name}</span>
               <span className="logo-reg">®</span>
-            </a>
+            </Link>
             <p className="footer-tagline">We make brands impossible to ignore.</p>
             <a className="footer-mail" href={`mailto:${site.email}`}>
               {site.email}
@@ -38,22 +46,19 @@ export function Footer() {
 
           <div className="footer-col">
             <h4>Explore</h4>
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} onClick={(e) => scrollLinks(e, link.href)}>
+            {exploreLinks.map((link) => (
+              <Link key={link.to} to={link.to}>
                 {link.label}
-              </a>
+              </Link>
             ))}
-            <a href="#contact" onClick={(e) => scrollLinks(e, '#contact')}>
-              Contact
-            </a>
           </div>
 
           <div className="footer-col">
             <h4>Capabilities</h4>
             {services.map((service) => (
-              <a key={service.no} href="#services" onClick={(e) => scrollLinks(e, '#services')}>
+              <Link key={service.no} to={`/services#service-${service.no}`}>
                 {service.title}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -65,11 +70,12 @@ export function Footer() {
                 <ArrowUpRight />
               </a>
             ))}
+            <Link to="/contact">Start a project</Link>
           </div>
         </div>
 
         <div className="footer-mega" aria-hidden="true">
-          <span>KINETIQ</span>
+          <span>{site.name}</span>
           <StarMark />
         </div>
 
@@ -78,10 +84,14 @@ export function Footer() {
             © {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </span>
           <span className="footer-bottom-mid">Made with obsession. Powered by caffeine.</span>
-          <button type="button" className="footer-top-btn" onClick={scrollToTop}>
-            Back to top
-            <ArrowUp />
-          </button>
+          <div className="footer-bottom-right">
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
+            <button type="button" className="footer-top-btn" onClick={scrollToTop}>
+              Back to top
+              <ArrowUp />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

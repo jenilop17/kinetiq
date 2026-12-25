@@ -5,14 +5,17 @@ import { ArrowUpRight, CheckIcon, Sparkle } from './ui/Icons';
 
 type PricingSectionProps = {
   onBook: (context: LeadContext) => void;
+  /** Hide the built-in section header when the page supplies its own hero. */
+  showHead?: boolean;
 };
 
-export function PricingSection({ onBook }: PricingSectionProps) {
+export function PricingSection({ onBook, showHead = true }: PricingSectionProps) {
   return (
-    <section id="pricing" className="pricing">
+    <section id="pricing" className={`pricing ${showHead ? '' : 'pricing--bare'}`.trim()}>
       <div className="pricing-glow" aria-hidden="true" />
 
       <div className="container">
+        {showHead && (
         <div className="pricing-head">
           <Reveal className="pricing-head-left">
             <span className="eyebrow light">
@@ -31,6 +34,7 @@ export function PricingSection({ onBook }: PricingSectionProps) {
             </p>
           </Reveal>
         </div>
+        )}
 
         <div className="pricing-grid">
           {pricingTiers.map((tier, i) => (

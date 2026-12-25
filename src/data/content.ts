@@ -17,10 +17,11 @@ export type CaseStudy = {
 };
 
 export const navLinks = [
-  { label: 'Work', href: '#work' },
-  { label: 'Engine', href: '#engine' },
-  { label: 'Services', href: '#services' },
-  { label: 'Pricing', href: '#pricing' },
+  { label: 'Work', href: '/work' },
+  { label: 'Services', href: '/services' },
+  { label: 'About', href: '/about' },
+  { label: 'Insights', href: '/insights' },
+  { label: 'Pricing', href: '/pricing' },
 ];
 
 export const clientLogos = [
@@ -195,14 +196,20 @@ export const stats = [
 
 export type ServiceIcon = 'compass' | 'spark' | 'bolt' | 'cursor' | 'orbit';
 
-export const services: {
+export type Service = {
   no: string;
   icon: ServiceIcon;
   title: string;
   desc: string;
   bullets: string[];
   span: 'wide' | 'mid' | 'third';
-}[] = [
+  /** One-line outcome used on the services page */
+  outcome: string;
+  deliverables: string[];
+  timeline: string;
+};
+
+export const services: Service[] = [
   {
     no: '01',
     icon: 'compass',
@@ -210,6 +217,16 @@ export const services: {
     desc: 'Positioning, messaging and a visual world that makes you the obvious choice — not just another option.',
     bullets: ['Positioning & narrative', 'Visual identity', 'Launch strategy'],
     span: 'wide',
+    outcome: 'A sharp position, a story people repeat, and an identity that looks like the category leader you intend to be.',
+    deliverables: [
+      'Brand audit & category landscape',
+      'Positioning & value proposition',
+      'Messaging architecture & tone of voice',
+      'Naming & tagline exploration',
+      'Visual identity system & guidelines',
+      'Launch & rollout playbook',
+    ],
+    timeline: '4–8 weeks',
   },
   {
     no: '02',
@@ -218,6 +235,16 @@ export const services: {
     desc: 'Campaigns, film, photo, motion and UGC built to stop thumbs at scale. Made to be watched, made to sell.',
     bullets: ['Campaign concepts', 'Film & photo production', 'Motion & 3D', 'Creator content'],
     span: 'mid',
+    outcome: 'A steady stream of films, ads and social content that stops thumbs, holds attention and sells.',
+    deliverables: [
+      'Campaign platforms & big ideas',
+      'Hero films & cutdown systems',
+      'Art direction, photography & motion',
+      'Modular ad creative built for testing',
+      'Creator & UGC briefs',
+      'Always-on content calendars',
+    ],
+    timeline: 'Per campaign or ongoing',
   },
   {
     no: '03',
@@ -226,6 +253,16 @@ export const services: {
     desc: 'Paid social, search and shopping managed as one compounding revenue system — not a collection of channels.',
     bullets: ['Meta, TikTok & Google', 'Creative testing', 'Media planning'],
     span: 'third',
+    outcome: 'Every dollar working harder, with a clear read on what’s driving revenue and what’s just making noise.',
+    deliverables: [
+      'Account audit & media plan',
+      'Meta, TikTok, Google & YouTube',
+      'Creative testing roadmap',
+      'Audience & exclusion strategy',
+      'Weekly optimisation sprints',
+      'Live performance dashboard',
+    ],
+    timeline: 'Ongoing · 90-day minimum',
   },
   {
     no: '04',
@@ -234,6 +271,16 @@ export const services: {
     desc: 'High-velocity landing pages, ecommerce and interactive experiences engineered to turn clicks into customers.',
     bullets: ['Shopify & headless web', 'CRO & A/B testing', 'Interactive & 3D'],
     span: 'third',
+    outcome: 'Fast, beautiful landing pages and stores engineered to turn attention into checkout.',
+    deliverables: [
+      'Landing page strategy & copy',
+      'Design & build (Shopify / headless)',
+      'Interactive 3D & motion',
+      'Quiz, bundle & offer flows',
+      'A/B testing programme',
+      'Speed & SEO fundamentals',
+    ],
+    timeline: '3–6 weeks',
   },
   {
     no: '05',
@@ -242,6 +289,16 @@ export const services: {
     desc: 'Always-on content, creator partnerships and retention flows that keep the flywheel spinning long after the click.',
     bullets: ['Organic social', 'Email & SMS', 'Loyalty & subscriptions'],
     span: 'third',
+    outcome: 'A flywheel that keeps earning attention and repeat revenue long after the first click.',
+    deliverables: [
+      'Organic social strategy & calendars',
+      'Community management playbooks',
+      'Creator partnership programmes',
+      'Email & SMS flows',
+      'Loyalty & subscription experiences',
+      'Retention reporting & testing',
+    ],
+    timeline: 'Ongoing',
   },
 ];
 
