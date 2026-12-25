@@ -165,7 +165,7 @@ Point your domain at your host (for GitHub Pages, add it under Settings → Page
 ```
 ├─ .github/workflows/deploy.yml   # GitHub Pages CI
 ├─ index.html                     # meta, favicon, JSON-LD
-├─ public/                        # static files copied as-is
+├─ public/og.jpg                  # 1200×630 social share image (og:image / twitter:image)
 ├─ src/
 │  ├─ config.ts                   # brand, email, booking URL, lead endpoint, socials
 │  ├─ data/content.ts             # all copy: work, services, pricing, FAQs, form options
