@@ -65,7 +65,7 @@ export const site = {
 - **`email`** — used in the footer, FAQ card, CTA and `mailto:` fallbacks.
 - **`socials`** — footer links. Currently point to the platform homepages; replace with your profiles.
 
-Also update the `<title>`, meta description and JSON-LD in `index.html`.
+Also update the `<title>`, meta description, JSON-LD and `og:image` URLs in `index.html`. The share image lives at `public/og.jpg` (1200×630) — replace it with your own hero shot and update the two absolute URLs if you deploy on a different domain.
 
 ### 2. Copy, pricing and data — `src/data/content.ts`
 
