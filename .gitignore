@@ -5,3 +5,6 @@ dist-ssr
 .env.local
 .DS_Store
 *.local
+
+# Local business workspace (not part of the public site)
+contract-scout/

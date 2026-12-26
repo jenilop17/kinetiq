@@ -12,8 +12,8 @@ export const basePath = (env.BASE_URL || '/').replace(/\/+$/, '') || '/';
 
 export const site = {
   name: 'KINETIQ',
-  legalName: 'KINETIQ Studio Ltd',
-  email: 'hello@kinetiq.studio',
+  legalName: 'KINETIQ',
+  email: 'pateljenil298@gmail.com',
   locations: 'London · New York · Everywhere',
   availability: 'Now onboarding new partners',
   founded: '2019',

@@ -22,8 +22,8 @@ const env = loadEnv('production', root, '');
 const siteUrl = (env.VITE_SITE_URL?.trim() || 'https://jenilop17.github.io/kinetiq').replace(/\/+$/, '');
 const site = {
   name: 'KINETIQ',
-  legalName: 'KINETIQ Studio Ltd',
-  email: 'hello@kinetiq.studio',
+  legalName: 'KINETIQ',
+  email: 'pateljenil298@gmail.com',
   description: 'Creative growth studio for ambitious consumer brands. Strategy, creative, performance media and digital experiences.',
   logo: `${siteUrl}/og.jpg`,
   ogImage: `${siteUrl}/og.jpg`,

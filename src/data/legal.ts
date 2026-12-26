@@ -6,7 +6,7 @@ export const privacySections: LegalSection[] = [
   {
     heading: '1. Who we are',
     paragraphs: [
-      'This website is operated by KINETIQ Studio Ltd (“KINETIQ”, “we”, “us”). We are the controller of the personal information described in this policy. You can reach us about anything privacy-related at hello@kinetiq.studio.',
+      'This website is operated by KINETIQ (“KINETIQ”, “we”, “us”). We are the controller of the personal information described in this policy. You can reach us about anything privacy-related at pateljenil298@gmail.com.',
       'This is a template policy for a demonstration website. Before publishing, replace the company details and have it reviewed against the laws that apply to your business.',
     ],
   },
@@ -76,7 +76,7 @@ export const termsSections: LegalSection[] = [
   {
     heading: '2. About this website',
     paragraphs: [
-      'This website is operated by KINETIQ Studio Ltd. It presents information about our services, selected work and insights. Nothing on this site is an offer capable of acceptance, and no client relationship is created until both parties sign a written agreement.',
+      'This website is operated by KINETIQ. It presents information about our services, selected work and insights. Nothing on this site is an offer capable of acceptance, and no client relationship is created until both parties sign a written agreement.',
       'This is a template for a demonstration website. Before publishing, replace the company details and have these terms reviewed by a qualified lawyer.',
     ],
   },

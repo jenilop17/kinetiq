@@ -67,8 +67,8 @@ npm run preview   # preview the production build
 ```ts
 export const site = {
   name: 'KINETIQ',
-  legalName: 'KINETIQ Studio Ltd',
-  email: 'hello@kinetiq.studio',
+  legalName: 'KINETIQ',
+  email: 'pateljenil298@gmail.com',
   locations: 'London · New York · Everywhere',
   availability: 'Now onboarding new partners',
   url: 'https://jenilop17.github.io/kinetiq', // or VITE_SITE_URL
