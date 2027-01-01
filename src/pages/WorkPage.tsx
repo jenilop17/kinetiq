@@ -1,14 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { caseStudies } from '../data/content';
+import { caseStudies, caseStudyFilters } from '../data/content';
 import { PageHero } from '../components/ui/PageHero';
 import { WorkCard } from '../components/WorkCard';
 import { CtaBand } from '../components/CtaBand';
 import { Reveal } from '../components/ui/Reveal';
 import { useLead } from '../lead/LeadProvider';
 import { ArrowUpRight, Sparkle } from '../components/ui/Icons';
-
-const filters = ['All', 'Brand', 'Creative', 'Performance', 'Launch', 'Social', 'Campaign', 'Web'];
 
 export function WorkPage() {
   const { openLead } = useLead();
@@ -68,7 +66,7 @@ export function WorkPage() {
           </div>
 
           <div className="filter-bar" role="group" aria-label="Filter case studies by capability">
-            {filters.map((f) => (
+            {caseStudyFilters.map((f) => (
               <button
                 key={f}
                 type="button"

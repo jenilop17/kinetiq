@@ -24,6 +24,8 @@ export const navLinks = [
   { label: 'Pricing', href: '/pricing' },
 ];
 
+export const caseStudyFilters = ['All', 'Brand', 'Creative', 'Performance', 'Launch', 'Social', 'Campaign', 'Web'];
+
 export const clientLogos = [
   { name: 'AURELIA', style: 'serif' },
   { name: 'RITUAL', style: 'black' },

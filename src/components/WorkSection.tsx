@@ -1,6 +1,7 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { LeadContext } from '../config';
-import { caseStudies } from '../data/content';
+import { caseStudies, caseStudyFilters } from '../data/content';
 import { Reveal } from './ui/Reveal';
 import { WorkCard } from './WorkCard';
 import { ArrowUpRight, Sparkle } from './ui/Icons';
@@ -10,6 +11,12 @@ type WorkSectionProps = {
 };
 
 export function WorkSection({ onBook }: WorkSectionProps) {
+  const [filter, setFilter] = useState('All');
+  const filteredStudies = useMemo(
+    () => (filter === 'All' ? caseStudies : caseStudies.filter((study) => study.tags.includes(filter))),
+    [filter],
+  );
+
   return (
     <section id="work" className="work">
       <div className="container">
@@ -39,8 +46,25 @@ export function WorkSection({ onBook }: WorkSectionProps) {
           </Reveal>
         </div>
 
-        <div className="work-grid">
-          {caseStudies.map((cs, i) => (
+        <div className="work-filter-bar" role="group" aria-label="Filter featured case studies by capability">
+          {caseStudyFilters.map((capability) => (
+            <button
+              key={capability}
+              type="button"
+              className={`filter-chip ${filter === capability ? 'is-active' : ''}`}
+              aria-pressed={filter === capability}
+              onClick={() => setFilter(capability)}
+            >
+              {capability}
+            </button>
+          ))}
+          <span className="work-filter-count" aria-live="polite">
+            {String(filteredStudies.length).padStart(2, '0')} {filteredStudies.length === 1 ? 'project' : 'projects'}
+          </span>
+        </div>
+
+        <div className={`work-grid${filter === 'All' ? '' : ' work-grid--filtered'}`} key={filter}>
+          {filteredStudies.map((cs, i) => (
             <WorkCard key={cs.id} study={cs} index={i} total={caseStudies.length} />
           ))}
         </div>
