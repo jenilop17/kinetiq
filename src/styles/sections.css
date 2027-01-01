@@ -1304,6 +1304,57 @@
   align-items: start;
 }
 
+.work-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: clamp(-38px, -3vw, -21px) 0 clamp(34px, 4vw, 56px);
+}
+
+.work-filter-bar .filter-chip {
+  border-color: rgba(11, 11, 12, 0.16);
+  background: rgba(11, 11, 12, 0.03);
+  color: rgba(11, 11, 12, 0.72);
+}
+
+.work-filter-bar .filter-chip:hover {
+  border-color: rgba(11, 11, 12, 0.44);
+  color: var(--ink-dark);
+}
+
+.work-filter-bar .filter-chip.is-active {
+  background: var(--ink-dark);
+  border-color: var(--ink-dark);
+  color: var(--lime);
+}
+
+.work-filter-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(11, 11, 12, 0.56);
+}
+
+.work-grid--filtered {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(20px, 2.6vw, 42px);
+  row-gap: clamp(44px, 5.4vw, 82px);
+}
+
+.work-grid--filtered .work-card[class*='work-card--'] {
+  grid-column: auto;
+  margin-top: 0;
+}
+
+.work-grid--filtered .work-card:only-child {
+  grid-column: 1 / -1;
+  width: min(100%, 860px);
+  justify-self: center;
+}
+
 .work-card--1 {
   grid-column: 1 / span 8;
 }

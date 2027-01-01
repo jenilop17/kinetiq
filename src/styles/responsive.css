@@ -445,6 +445,21 @@
     gap: clamp(36px, 7vw, 56px);
   }
 
+  .work-filter-bar {
+    margin-top: -14px;
+    margin-bottom: 32px;
+  }
+
+  .work-filter-count {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 4px;
+  }
+
+  .work-grid--filtered {
+    gap: clamp(36px, 7vw, 56px);
+  }
+
   .work-card--1,
   .work-card--2,
   .work-card--3,
